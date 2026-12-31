@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VibeTrails - Travel and Tourism</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: "Trebuchet MS", Arial, sans-serif; line-height: 1.6; color: white;
+           background: linear-gradient(-45deg, #2b1055, #7b2ff7, #f107a3, #ff8a00) fixed;
+           background-size: 400% 400%; animation: sky 15s ease infinite; }
+    @keyframes sky { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+    h1, h2, h3 { font-family: Georgia, serif; line-height: 1.2; }
+    nav { background: rgba(20,8,45,0.75); padding: 12px 20px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
+    nav a { color: white; text-decoration: none; margin-right: 18px; }
+    header { text-align: center; padding: 70px 20px 0;
+             background: radial-gradient(circle at 50% 100%, #ffd86b 0, rgba(255,110,120,0.6) 25%, transparent 65%); }
+    header h1 { font-size: clamp(2rem, 7vw, 3.6rem); margin-bottom: 10px; text-shadow: 0 0 18px #ff4fd8; }
+    .hills { height: 110px; margin: 30px -20px 0; background: #1b0a3a;
+             clip-path: polygon(0 70%, 18% 15%, 34% 65%, 55% 0, 72% 60%, 86% 25%, 100% 70%, 100% 100%, 0 100%); }
+    section { max-width: 950px; margin: auto; padding: 45px 20px; }
+    h2 { margin-bottom: 20px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 18px; }
+    .place, table, form { background: rgba(20,8,45,0.65); border-radius: 16px; overflow: hidden; }
+    .place { padding: 18px; border: 1px solid rgba(255,255,255,0.35); transition: transform 0.2s; }
+    .place:hover { transform: translateY(-6px); box-shadow: 0 0 22px #ff4fd8; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { border: 1px solid rgba(255,255,255,0.3); padding: 10px; text-align: left; }
+    th { background: #f107a3; }
+    form { padding: 22px; max-width: 480px; }
+    label { display: block; margin-top: 12px; }
+    input, select { width: 100%; padding: 9px; font: inherit; border: 0; border-radius: 8px; color: #17323a; background: white; }
+    button { margin-top: 18px; background: #ffd23f; color: #2b1055; font: inherit; font-weight: bold; border: 0; border-radius: 30px; padding: 11px 22px; cursor: pointer; }
+    #result { margin-top: 14px; font-weight: bold; }
+    footer { background: rgba(20,8,45,0.75); text-align: center; padding: 18px; }
+    @media (prefers-reduced-motion: reduce) { body { animation: none; } .place { transition: none; } }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <strong>VibeTrails</strong>
+    <div>
+      <a href="#places">Destinations</a>
+      <a href="#packages">Packages</a>
+      <a href="#book">Book a trip</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <header>
+    <h1>Catch flights, not feelings ✈️</h1>
+    <p>Pick a place, check the package price and plan your trip across India.</p>
+    <div class="hills"></div>
+  </header>
+
+  <section id="places">
+    <h2>Popular destinations</h2>
+    <div class="grid">
+      <div class="place"><h3>Manali</h3><p>Snowy peaks, river valleys and adventure sports in Himachal Pradesh.</p></div>
+      <div class="place"><h3>Jaipur</h3><p>Forts, palaces and busy bazaars in the Pink City of Rajasthan.</p></div>
+      <div class="place"><h3>Goa</h3><p>Beaches, seafood and old churches on the western coast.</p></div>
+    </div>
+  </section>
+
+  <section id="packages">
+    <h2>Tour packages</h2>
+    <table>
+      <tr><th>Package</th><th>Duration</th><th>Includes</th><th>Price per person</th></tr>
+      <tr><td>Manali</td><td>5 days</td><td>Hotel, breakfast, sightseeing</td><td>&#8377;14,000</td></tr>
+      <tr><td>Jaipur</td><td>3 days</td><td>Hotel, breakfast, guide</td><td>&#8377;8,000</td></tr>
+      <tr><td>Goa</td><td>4 days</td><td>Hotel, breakfast, airport pickup</td><td>&#8377;12,000</td></tr>
+    </table>
+    <p>Prices are sample values for this college project.</p>
+  </section>
+
+  <section id="book">
+    <h2>Book a trip</h2>
+    <form id="bookingForm">
+      <label for="name">Full name</label>
+      <input id="name" required>
+      <label for="email">Email</label>
+      <input type="email" id="email" required>
+      <label for="place">Destination</label>
+      <select id="place">
+        <option value="14000">Manali</option>
+        <option value="8000">Jaipur</option>
+        <option value="12000">Goa</option>
+      </select>
+      <label for="date">Travel date</label>
+      <input type="date" id="date" required>
+      <label for="people">Number of travellers</label>
+      <input type="number" id="people" min="1" max="10" value="1" required>
+      <button type="submit">Check total price</button>
+      <p id="result" role="status"></p>
+    </form>
+  </section>
+
+  <section id="contact">
+    <h2>Contact us</h2>
+    <p>Email: hello@example.com</p>
+  </section>
+
+  <footer>&copy; 2026 VibeTrails, a student project</footer>
+
+  <script>
+    // Multiply the package price by the number of travellers
+    document.getElementById("bookingForm").addEventListener("submit", function (event) {
+      event.preventDefault();
+      const place = document.getElementById("place");
+      const people = Number(document.getElementById("people").value);
+      const total = Number(place.value) * people;
+      document.getElementById("result").textContent =
+        "Total for " + people + " traveller(s) to " + place.options[place.selectedIndex].text +
+        ": \u20B9" + total.toLocaleString("en-IN") + ". This is a demo, so no booking is made.";
+    });
+  </script>
+</body>
+</html>
