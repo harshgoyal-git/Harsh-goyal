@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Delicious Restaurant Menu</title>
+  <style>
+    body { margin: 0; padding: 20px; background-color: #fff8f0; font-family: Verdana, Arial, sans-serif; color: #333; }
+    header { background-color: #c8553d; color: white; text-align: center; padding: 20px; border-radius: 12px; }
+    header h1 { margin: 0 0 8px; }
+    header p { margin: 0; }
+    .menu { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 20px; max-width: 1000px; margin: 25px auto; }
+    .card { background-color: white; border: 1px solid #e0c9b8; border-radius: 12px; padding: 15px; text-align: center; box-shadow: 0 4px 10px rgba(0,0,0,0.15); }
+    .card img { width: 100%; border-radius: 8px; }
+    .card h2 { color: #9b2d20; font-size: 18px; margin: 12px 0 6px; }
+    .card p { font-size: 14px; }
+    .price { color: #2e7d32; font-size: 20px; font-weight: bold; margin-bottom: 6px; }
+    .rating { color: #e09100; margin-bottom: 12px; }
+    button { background-color: #c8553d; color: white; border: none; padding: 10px 18px; border-radius: 6px; cursor: pointer; }
+    button:hover { background-color: #9b2d20; }
+    #message { text-align: center; font-weight: bold; position: sticky; bottom: 10px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Delicious Restaurant</h1>
+    <p>Good food, great taste</p>
+  </header>
+
+  <div class="menu">
+    <div class="card">
+      <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='160'><rect width='300' height='160' fill='%23ffe0b2'/><text x='150' y='108' font-size='80' text-anchor='middle'>🍕</text></svg>" alt="Margherita Pizza">
+      <h2>Margherita Pizza</h2>
+      <p>Fresh tomato, mozzarella and basil.</p>
+      <div class="price">₹249</div>
+      <div class="rating">★ 4.6 / 5</div>
+      <button onclick="addToCart('Margherita Pizza')">Add to Cart</button>
+    </div>
+
+    <div class="card">
+      <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='160'><rect width='300' height='160' fill='%23ffecb3'/><text x='150' y='108' font-size='80' text-anchor='middle'>🍔</text></svg>" alt="Veg Burger">
+      <h2>Veg Burger</h2>
+      <p>Crispy veg patty with lettuce and sauce.</p>
+      <div class="price">₹149</div>
+      <div class="rating">★ 4.3 / 5</div>
+      <button onclick="addToCart('Veg Burger')">Add to Cart</button>
+    </div>
+
+    <div class="card">
+      <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='160'><rect width='300' height='160' fill='%23f0f4c3'/><text x='150' y='108' font-size='80' text-anchor='middle'>🍝</text></svg>" alt="White Sauce Pasta">
+      <h2>White Sauce Pasta</h2>
+      <p>Creamy pasta with sweet corn and herbs.</p>
+      <div class="price">₹199</div>
+      <div class="rating">★ 4.5 / 5</div>
+      <button onclick="addToCart('White Sauce Pasta')">Add to Cart</button>
+    </div>
+
+    <div class="card">
+      <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='160'><rect width='300' height='160' fill='%23ffccbc'/><text x='150' y='108' font-size='80' text-anchor='middle'>🍛</text></svg>" alt="Paneer Butter Masala">
+      <h2>Paneer Butter Masala</h2>
+      <p>Soft paneer in a rich tomato gravy.</p>
+      <div class="price">₹279</div>
+      <div class="rating">★ 4.8 / 5</div>
+      <button onclick="addToCart('Paneer Butter Masala')">Add to Cart</button>
+    </div>
+
+    <div class="card">
+      <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='160'><rect width='300' height='160' fill='%23d7ccc8'/><text x='150' y='108' font-size='80' text-anchor='middle'>🍜</text></svg>" alt="Hakka Noodles">
+      <h2>Hakka Noodles</h2>
+      <p>Stir-fried noodles with crunchy vegetables.</p>
+      <div class="price">₹179</div>
+      <div class="rating">★ 4.4 / 5</div>
+      <button onclick="addToCart('Hakka Noodles')">Add to Cart</button>
+    </div>
+
+    <div class="card">
+      <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='160'><rect width='300' height='160' fill='%23f8bbd0'/><text x='150' y='108' font-size='80' text-anchor='middle'>🍨</text></svg>" alt="Ice Cream Sundae">
+      <h2>Ice Cream Sundae</h2>
+      <p>Vanilla scoops with chocolate syrup.</p>
+      <div class="price">₹129</div>
+      <div class="rating">★ 4.7 / 5</div>
+      <button onclick="addToCart('Ice Cream Sundae')">Add to Cart</button>
+    </div>
+  </div>
+
+  <p id="message">Cart: 0 items</p>
+
+  <script>
+    var count = 0;
+    function addToCart(name) {
+      count++;
+      document.getElementById("message").textContent = name + " added. Cart: " + count + (count === 1 ? " item" : " items");
+    }
+  </script>
+</body>
+</html>
